@@ -10,12 +10,12 @@ WORKDIR /opt
 RUN python3 -m venv --system-site-packages /opt/piper
 RUN git clone https://github.com/OHF-voice/piper1-gpl.git piper-src && \
     cd /opt/piper-src && \
-    git reset --hard d38c23a6bfcd8f35341a01f44136883a622402bd && \
-    cd /opt/piper-src && \
+    git reset --hard d38c23a6bfcd8f35341a01f44136883a622402bd
+RUN cd /opt/piper-src && \
     . /opt/piper/bin/activate && \
-    pip install --no-cache-dir ".[train,dev]" && \
+    python -m pip install --no-cache-dir -e '.[train]' && \
     ./build_monotonic_align.sh && \
-    cp /opt/piper/lib/python3.12/site-packages/piper/espeakbridge.so /opt/piper-src/src/piper
+    python setup.py build_ext --inplace
 RUN . /opt/piper/bin/activate && \
     /opt/piper/bin/pip install --no-cache-dir \
         "simple_file_poller>=0.0.12" \
